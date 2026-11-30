@@ -61,8 +61,7 @@ style: |
 # Vision Produit & User Stories
 ### Initiation Scrum — Module M5 (C.351)
 
-**Projet technique :** Game Corner (Portail Esports)  
-**Auteur :** Ahmed El Morabiti
+**Projet technique :** Game Corner (Portail Esports)
 
 ---
 
