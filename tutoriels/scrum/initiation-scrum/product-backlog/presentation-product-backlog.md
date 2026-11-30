@@ -19,7 +19,7 @@ style: |
 
 # Game Corner — Product Backlog
 ## Estimation, MoSCoW & Contrats DoR / DoD
-Atelier T.351.113 • Scrum & Gouvernance Agile • Ahmed El Morabiti
+Atelier T.351.113 • Scrum & Gouvernance Agile
 
 ---
 
