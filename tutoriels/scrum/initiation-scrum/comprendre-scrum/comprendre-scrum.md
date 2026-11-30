@@ -5,6 +5,12 @@ paginate: true
 size: 16:9
 ---
 
+<style>
+section {
+  font-size: 97%;
+}
+</style>
+
 <!-- _class: lead -->
 
 # Comprendre Agile & Scrum
