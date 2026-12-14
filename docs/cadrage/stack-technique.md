@@ -2,142 +2,85 @@
 marp: true
 theme: default
 paginate: true
-style: |
-  section {
-    font-size: 25px;
-  }
 ---
 
-# Blog des Lauréats
-## Documentation de la stack technique
+# Stack technique
+## Blog des Lauréats
 
-Choix technologiques et justification
+Cette fiche présente les outils retenus pour le MVP : une application web responsive, consultable sur ordinateur et téléphone.
 
 ---
 
-# 1. Analyse des besoins
+## Serveur et données
 
-Le Blog des Lauréats doit répondre à plusieurs besoins techniques :
+### PHP
 
-- **Performance :** chargement rapide des pages.
-- **Modularité :** code organisé et facile à maintenir.
-- **Sécurité :** protection des données et des utilisateurs.
-- **Responsive design :** adaptation aux différents écrans.
-- **Mobilité :** consultation des articles depuis un smartphone.
+PHP est le langage exécuté côté serveur. Il permet à l'application de traiter les requêtes et de produire les pages du site.
 
----
+### Laravel
 
-# 2. Backend — Laravel
+Laravel est le framework PHP du projet. Il organise le code, traite les requêtes, applique les règles métier et relie les pages à la base de données.
 
-Nous avons choisi Laravel comme framework backend.
+### MySQL
 
-- Architecture **MVC** pour organiser le code.
-- **Eloquent ORM** pour gérer la base de données.
-- **Blade** pour créer des vues dynamiques.
-- Protection contre les attaques courantes.
-- Middleware pour gérer l'authentification et les accès.
-
-Laravel permet de développer une application robuste, sécurisée et évolutive.
+MySQL est le système de base de données relationnelle. Il stocke notamment les comptes, les profils, les articles et les catégories.
 
 ---
 
-# 3. Base de données — MySQL
-
-MySQL est notre système de gestion de base de données relationnelle.
-
-- Organisation des données dans des tables.
-- Relations entre utilisateurs, articles et catégories.
-- Intégrité des données.
-- Transactions fiables grâce aux propriétés ACID.
-- Compatibilité avec Laravel via PDO et Eloquent.
-
-Il permet de stocker et gérer les données de manière structurée.
-
----
-
-# 4. Frontend — Tailwind CSS & Preline UI
+## Interface et interactions
 
 ### Tailwind CSS
-- Classes utilitaires pour styliser rapidement les pages.
-- Design cohérent et personnalisable.
-- Adaptation aux différents formats d'écran.
+
+Tailwind CSS fournit des classes de style pour construire une interface cohérente et l'adapter aux différentes tailles d'écran.
 
 ### Preline UI
-- Composants d'interface prêts à l'emploi.
-- Gain de temps dans le développement.
-- Interfaces modernes et accessibles.
 
-Ces outils facilitent la création d'une interface responsive.
+Preline UI fournit des composants d'interface prêts à personnaliser, comme des menus, boutons et formulaires.
 
----
+### Alpine.js
 
-# 5. Interactivité — Alpine.js
-
-Alpine.js permet d'ajouter des interactions directement dans le HTML.
-
-- Gestion des menus et des boutons.
-- Interactions dynamiques.
-- Code JavaScript léger.
-- Intégration naturelle avec Blade.
-
-Il évite d'utiliser un framework frontend complexe pour des besoins simples.
+Alpine.js ajoute de petites interactions dans les pages, par exemple ouvrir un menu ou afficher un panneau, sans construire une application JavaScript séparée.
 
 ---
 
-# 6. Application mobile — NativePHP
+## Connexion et autorisations
 
-NativePHP permet de développer une application mobile à partir de l'écosystème PHP et Laravel.
+### Sécurité intégrée à Laravel
 
-- Création d'une application Android.
-- Réutilisation de la logique métier Laravel.
-- Réutilisation des modèles, contrôleurs et vues existants lorsque compatibles.
-- Consultation des articles depuis un smartphone.
+Laravel fournit les mécanismes de base pour les sessions, la connexion, le hachage des mots de passe, la validation des données et la protection contre certaines attaques courantes.
 
-Il évite de maintenir deux projets totalement séparés, comme Laravel et Flutter.
+### Policies, Gates et rôles
 
----
+Les Gates et Policies permettent de vérifier si un utilisateur peut effectuer une action précise, par exemple modifier un article. Les rôles (auteur, modérateur, administrateur) doivent être définis dans l'application et associés à ces autorisations.
 
-# 7. Qualité & Tests — TDD
+### Laravel Sanctum
 
-Nous utilisons une approche TDD (Test Driven Development).
-
-- Écrire les tests avant ou pendant le développement.
-- Tests unitaires pour les composants.
-- Tests fonctionnels pour les fonctionnalités.
-- Vérification à chaque modification.
-
-Outils : PHPUnit / Pest.
-
-Cette méthode permet de détecter les erreurs plus tôt et de maintenir un code fiable.
+Sanctum sert à authentifier des requêtes vers une API ou une interface séparée. Il ne crée pas à lui seul les rôles ni les permissions. Pour les pages web rendues par Laravel, l'authentification par session peut suffire ; Sanctum est utile si le projet expose une API nécessitant cette authentification.
 
 ---
 
-# 8. Environnement de développement
+## Qualité et collaboration
 
-Notre environnement repose sur les outils suivants :
+### PHPUnit
 
-- **Windows** — système d'exploitation.
-- **PowerShell** — terminal de développement.
-- **Composer** — gestion des dépendances PHP.
-- **Node.js / npm** — gestion des outils frontend.
-- **Android Studio** — SDK et émulateur Android.
-- **Git** — versionnement du code.
+PHPUnit exécute des tests automatiques pour vérifier le comportement du code, par exemple la connexion, les permissions et la publication d'un article.
 
-Un agent IA est utilisé comme copilote pour aider à la recherche, au débogage et aux tests, tout en gardant le développeur responsable du code.
+### Git
+
+Git conserve l'historique des modifications du code. Il permet de travailler par étapes, de créer des branches et de revenir sur une modification si nécessaire.
 
 ---
 
-# Conclusion
+## Outils de développement
 
-Cette stack technologique répond aux besoins du Blog des Lauréats.
+- **Composer** installe et gère les dépendances PHP, dont Laravel.
+- **Node.js et npm** exécutent les outils de construction des ressources frontend et gèrent leurs dépendances.
+- **MySQL** est utilisé en développement et en production pour conserver les données de l'application.
 
-Elle offre :
+Les versions des outils seront alignées sur les fichiers de dépendances et la configuration du projet.
 
-- Une architecture organisée.
-- Une base de données fiable.
-- Une interface responsive.
-- Des interactions légères.
-- Une solution mobile.
-- Un développement plus simple à maintenir et à faire évoluer.
+---
 
-**L'objectif :** créer une application cohérente, accessible et évolutive, sur web et mobile.
+## Périmètre mobile
+
+Le MVP est un site web responsive : Tailwind CSS et les vues Laravel permettent une consultation sur téléphone. Une application native Android ou iOS n'est pas prévue dans le périmètre du MVP.
