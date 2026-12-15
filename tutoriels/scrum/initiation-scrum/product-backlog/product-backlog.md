@@ -14,6 +14,8 @@
 
 Le backlog ci-dessous est un exemple à discuter avec le Product Owner. Son ordre et ses estimations ne sont pas des engagements définitifs : ils évoluent avec les retours, les risques et les apprentissages de l'équipe.
 
+Pour partir de la vision et établir les premiers éléments, consultez le tutoriel [Bâtir le Product Backlog initial](../product-backlog-initial/product-backlog-initial.md). Cette fiche porte ensuite sur l'ordre, l'estimation et l'affinement du backlog.
+
 ## 2. Notions essentielles
 
 ### 2.1 Product Backlog
