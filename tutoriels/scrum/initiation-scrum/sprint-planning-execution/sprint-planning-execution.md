@@ -1,65 +1,132 @@
-# Fiche Technique — Atelier T.351.114 : Planifier, découper et piloter un Sprint de développement
+# Fiche technique — Atelier T.351.114 : planifier et piloter un Sprint
 
-- **Auteur :** Ahmed El Morabiti
-- **Projet technique :** Game Corner (Portail Esport & Gaming)
-- **Stack technique :** PHP POO, stockage JSON, API REST, AJAX / Fetch, Tailwind CSS
-
----
-
-## 1. Notions fondamentales
-
-### Rôle du Sprint Goal
-Le Sprint Goal fixe l'objectif concret et orienté valeur de l'itération en cours. Il aligne l'équipe sur un résultat cohérent plutôt que sur une simple liste d'éléments isolés, et aide à arbitrer les priorités si un imprévu survient en cours de Sprint.
-
-### Règle d'or du découpage en micro-tâches (1 à 3 heures)
-Chaque User Story sélectionnée est découpée en tâches techniques courtes (`1h` à `3h` maximum). Ce format réduit l'incertitude, rend l'avancement quotidien observable, facilite la détection précoce des blocages et évite qu'une tâche reste « presque finie » pendant plusieurs jours.
-
-### Tableau Kanban et règles WIP
-- **Colonnes de flux :** `À faire` (To Do), `En cours` (In Progress), `En revue / Test` (Review / Test), `Terminé` (Done).
-- **Limitation du travail en cours (WIP) :** Plafonne le nombre d'éléments simultanément actifs dans une colonne (par exemple `WIP = 2` sur `En cours`). Cela limite le multi-tâche coûteux, met en évidence les goulets d'étranglement et pousse à terminer ce qui est déjà entamé avant d'ouvrir de nouveaux sujets.
-
-### Les 3 questions rituelles du Daily Scrum (15 minutes)
-1. Qu'ai-je accompli hier pour faire progresser vers le Sprint Goal ?
-2. Qu'est-ce que j'ai prévu aujourd'hui pour avancer vers le Sprint Goal ?
-3. Y a-t-il un obstacle ou un blocage qui ralentit ou empêche la progression ?
+- **Module :** M5 — Initiation Scrum (`C.351`)
+- **Thème :** Sprint Planning, Sprint Backlog, Daily Scrum et suivi du travail
+- **Projet technique :** Game Corner — portail Esport et gaming
+- **Stack :** PHP orienté objet, stockage JSON, API REST, AJAX / Fetch, Tailwind CSS
+- **Livrable associé :** [Support de présentation](./presentation-sprint-planning-execution.md)
 
 ---
 
-## 2. Planification & Découpage — Sprint 1 (Game Corner)
+## 1. Objectifs de l'atelier
 
-### Sprint Goal
-Permettre aux visiteurs de consulter les tournois et matchs Esport, aux joueurs de s'inscrire ou créer une équipe, et aux organisateurs de mettre à jour les résultats avec persistance JSON et mises à jour asynchrones via API REST et AJAX / Fetch.
+À la fin de l'atelier, l'équipe doit pouvoir définir un objectif de Sprint centré sur la valeur, sélectionner un volume de travail adapté à sa capacité, construire un plan de réalisation, puis inspecter et adapter ce plan pendant le Sprint.
 
-### Sprint Backlog & Micro-tâches techniques
+## 2. Notions essentielles
 
-#### US-01 : Consulter la liste des tournois et matchs Esport (2 Story Points)
-- **Tâche 1.1 (2h) :** Structurer le schéma JSON des tournois et matchs et créer le service/repository en PHP POO.
-- **Tâche 1.2 (2h) :** Exposer l'endpoint REST de lecture (`GET`) et gérer les réponses JSON/erreurs.
-- **Tâche 1.3 (2h) :** Intégrer l'appel Fetch côté client et afficher la liste en cartes Tailwind CSS.
+### 2.1 Le Sprint et le Sprint Goal
 
-#### US-02 : S'inscrire à un tournoi ou créer une équipe (5 Story Points)
-- **Tâche 2.1 (2h) :** Concevoir le formulaire d'inscription/création d'équipe en Tailwind CSS et valider les champs côté client.
-- **Tâche 2.2 (3h) :** Implémenter les classes métiers PHP POO et la validation/écriture sécurisée dans le fichier JSON.
-- **Tâche 2.3 (2h) :** Créer l'endpoint REST d'enregistrement (`POST`) et connecter la soumission asynchrone via Fetch.
-- **Tâche 2.4 (2h) :** Tester les cas limites (doublons, champs invalides, persistance après rechargement).
+Le **Sprint** est une période fixe d'un mois ou moins pendant laquelle l'équipe transforme une sélection de travail en incrément utilisable. Le **Sprint Goal** est l'objectif unique qui donne une direction au Sprint. Il explique pourquoi les éléments sélectionnés sont importants ensemble et aide l'équipe à prendre des décisions lorsque le plan doit évoluer.
 
-#### US-03 : Publier et mettre à jour les résultats des matchs (3 Story Points)
-- **Tâche 3.1 (2h) :** Créer l'endpoint REST de mise à jour (`PUT` / `PATCH`) et la logique de calcul de score/classement en PHP POO.
-- **Tâche 3.2 (2h) :** Ajouter l'interface de saisie/édition des résultats et synchroniser l'affichage via AJAX / Fetch.
-- **Tâche 3.3 (1h) :** Vérifier la cohérence des données JSON et corriger les éventuels états d'affichage.
+Le Sprint Goal est défini pendant la Sprint Planning par toute l'équipe Scrum. Les Developers choisissent le travail qu'ils pensent pouvoir réaliser et construisent le plan ; le périmètre peut être clarifié et négocié avec le Product Owner sans compromettre l'objectif.
 
----
+### 2.2 Les trois sujets de la Sprint Planning
 
-## 3. Pilotage Kanban & Simulation Daily Scrum
+La Sprint Planning répond à trois questions :
 
-### Organisation du tableau Kanban
-- **À faire :** Micro-tâches planifiées pour le Sprint 1, triées par priorité de story.
-- **En cours (`WIP max = 2`) :** Tâches activement codées ou intégrées.
-- **En revue / Test (`WIP max = 2`) :** Vérification des endpoints REST, persistance JSON, rendu Tailwind CSS et cas d'erreur.
-- **Terminé :** Tâches validées et conformes à la Definition of Done.
+1. **Pourquoi ce Sprint a-t-il de la valeur ?** L'équipe formule le Sprint Goal.
+2. **Que peut-on terminer pendant ce Sprint ?** Les Developers sélectionnent des éléments du Product Backlog en tenant compte de leur compréhension, de la capacité et du travail déjà en cours.
+3. **Comment le travail choisi sera-t-il réalisé ?** Les Developers préparent un plan concret, qu'ils peuvent ajuster au fil du Sprint.
 
-### Simulation d'un Daily Scrum — Levée d'un blocage
-- **Hier :** Endpoints `GET` des tournois et structure JSON mis en place ; début de l'endpoint `POST` pour la création d'équipe (`US-02`).
-- **Aujourd'hui :** Finaliser la persistance des équipes dans le stockage JSON et brancher la requête Fetch sur le formulaire d'inscription.
-- **Blocage identifié :** Conflit d'écritures concurrentes ou format incohérent lors de la mise à jour d'un tableau JSON imbriqué côté PHP POO.
-- **Action de résolution :** Centraliser la lecture/écriture atomique dans une classe dédiée (`JsonStorage`), normaliser la structure des données et tester avec des payloads JSON types avant de poursuivre l'UI.
+Les estimations et la vélocité passée sont des repères de planification, pas des promesses ni des quotas individuels. Le plan doit tenir compte des absences, des activités prévues, des dépendances et des incertitudes.
+
+### 2.3 Sprint Backlog et tâches
+
+Le **Sprint Backlog** comprend le Sprint Goal, les éléments du Product Backlog sélectionnés et le plan réalisable pour livrer l'incrément. C'est un plan créé par et pour les Developers ; il est mis à jour au fur et à mesure que l'équipe apprend.
+
+Les éléments peuvent être découpés en tâches techniques si cela aide l'équipe à organiser le travail. Scrum n'impose pas de durée maximale de tâche : des tâches courtes peuvent rendre le progrès plus visible, mais le découpage doit rester utile et adapté au contexte.
+
+### 2.4 Daily Scrum et adaptation
+
+Le **Daily Scrum** est un événement de 15 minutes pour les Developers. Il sert à inspecter le progrès vers le Sprint Goal et à adapter le plan pour la prochaine journée de travail. L'équipe choisit le format qui lui est utile ; une série de trois questions imposées n'est pas obligatoire.
+
+Exemples de questions utiles :
+
+- Sommes-nous toujours en mesure d'atteindre le Sprint Goal ?
+- Qu'est-ce qui a changé dans notre plan depuis hier ?
+- Quel obstacle devons-nous traiter et qui peut aider ?
+
+Les échanges détaillés peuvent continuer après le Daily Scrum avec les personnes concernées.
+
+### 2.5 Visualiser le flux et limiter le travail en cours
+
+Un tableau de flux peut aider l'équipe à rendre le travail visible, par exemple : `À faire` → `En cours` → `En revue / Test` → `Terminé`. Une limite de travail en cours (WIP) peut aider à réduire le multitâche et révéler les blocages. Les colonnes et limites sont des choix d'équipe, pas des prescriptions de Scrum.
+
+Le tableau ne remplace pas le Sprint Backlog : il en est une représentation possible. Un élément est « terminé » selon la Definition of Done de l'équipe.
+
+## 3. Application — Sprint 1 de Game Corner
+
+### Sprint Goal proposé
+
+> Permettre à un visiteur de consulter les tournois et matchs, à un joueur de s'inscrire ou de créer une équipe, et à un organisateur de publier des résultats fiables.
+
+Ce goal est ambitieux pour un Sprint pédagogique. Avant de s'engager, l'équipe doit vérifier sa capacité et peut réduire le périmètre tout en conservant un objectif cohérent. Les trois stories ci-dessous servent d'exemple, pas de charge imposée.
+
+### Sélection candidate du Product Backlog
+
+| ID | Élément | Estimation indicative | Résultat observable |
+|---|---|:---:|---|
+| GC-01 | Consulter les tournois et matchs Esport | 2 points | La liste affiche les rencontres et leurs informations principales. |
+| GC-02 | S'inscrire à un tournoi ou créer une équipe | 5 points | Une inscription valide est enregistrée et retrouvée après rechargement. |
+| GC-03 | Publier ou mettre à jour les résultats | 3 points | Un organisateur peut enregistrer un résultat et voir l'information actualisée. |
+
+### Exemple de plan de réalisation
+
+#### GC-01 — Consulter les tournois et matchs
+
+- Définir les données nécessaires pour représenter une rencontre dans le JSON.
+- Implémenter la lecture des données côté PHP et l'endpoint `GET`.
+- Afficher les rencontres dans l'interface responsive avec Tailwind CSS.
+- Gérer les états de chargement, la liste vide et l'erreur de chargement.
+
+#### GC-02 — Inscription ou création d'équipe
+
+- Préciser les champs obligatoires et les règles d'inscription avec le Product Owner.
+- Construire le formulaire et présenter les erreurs de validation.
+- Valider les données côté serveur et enregistrer une inscription cohérente dans le JSON.
+- Relier le formulaire à l'endpoint `POST` avec Fetch et confirmer la réussite ou l'échec.
+- Vérifier les doublons, les données invalides et la persistance après rechargement.
+
+#### GC-03 — Publication des résultats
+
+- Préciser les règles de modification des scores et les rôles autorisés.
+- Implémenter la mise à jour des données et l'endpoint HTTP approprié.
+- Ajouter la saisie des résultats et actualiser l'affichage après confirmation.
+- Gérer les erreurs et vérifier que les données restent cohérentes.
+
+Les Developers peuvent réorganiser ce plan, le détailler en tâches ou en créer de nouvelles en cours de Sprint. Toute réalisation doit respecter la Definition of Done de l'équipe.
+
+## 4. Exemple de tableau de suivi
+
+| À faire | En cours | En revue / Test | Terminé |
+|---|---|---|---|
+| Définir les règles d'inscription | Implémenter la lecture des matchs | Vérifier les réponses de l'API | — |
+
+L'équipe peut, par exemple, essayer une limite de deux éléments en cours et l'ajuster selon ce qu'elle observe. Si une colonne se bloque, les Developers se coordonnent pour aider à terminer le travail avant d'en commencer davantage.
+
+## 5. Simulation d'un Daily Scrum
+
+**Situation :** l'endpoint de lecture des matchs fonctionne. L'inscription d'une équipe échoue parce que la structure JSON attendue par le serveur diffère de celle envoyée par le formulaire.
+
+- **Progrès vers le Sprint Goal :** la consultation des matchs avance ; l'inscription reste bloquée.
+- **Adaptation décidée par les Developers :** aligner le contrat de données avant de poursuivre l'interface, puis vérifier ensemble l'enregistrement et la lecture.
+- **Aide à mobiliser :** une personne examine la validation serveur et le format JSON ; une autre prépare des exemples de requêtes valides et invalides.
+- **Vérification du résultat :** une inscription valide est conservée après rechargement, et une donnée invalide reçoit un retour compréhensible.
+
+Le Daily Scrum ne sert pas à faire un compte rendu au Scrum Master. L'équipe inspecte le plan et s'organise elle-même.
+
+## 6. Fin de Sprint : inspection et amélioration
+
+À la **Sprint Review**, l'équipe présente l'incrément aux parties prenantes, recueille leurs retours et discute de la suite du Product Backlog. Ce n'est pas seulement une démonstration ou une approbation formelle.
+
+À la **Sprint Retrospective**, l'équipe inspecte sa collaboration, ses pratiques et ses outils, puis choisit des améliorations concrètes à essayer au prochain Sprint.
+
+Un élément sélectionné mais non terminé ne fait pas partie de l'incrément. Le Product Owner et les Developers réévaluent alors son état et son ordre dans le Product Backlog.
+
+## 7. Synthèse
+
+- La Sprint Planning construit un objectif de valeur, une sélection réaliste et un plan de travail.
+- Le Sprint Goal donne une direction ; le Sprint Backlog est le plan des Developers et évolue pendant le Sprint.
+- Le Daily Scrum permet aux Developers d'inspecter le progrès et d'adapter le plan.
+- Le tableau Kanban, les limites WIP et la taille des tâches sont des pratiques possibles choisies par l'équipe.
+- La Review recueille des retours sur l'incrément ; la Retrospective améliore la façon de travailler.
