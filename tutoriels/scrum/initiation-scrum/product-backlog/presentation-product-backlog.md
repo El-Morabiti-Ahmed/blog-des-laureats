@@ -3,74 +3,140 @@ marp: true
 theme: default
 paginate: true
 size: 16:9
-style: |
-  section {
-    font-family: Inter, system-ui, sans-serif;
-    padding: 48px 64px;
-  }
-  h1, h2 {
-    margin-bottom: 16px;
-  }
-  table {
-    font-size: 0.72em;
-    width: 100%;
-  }
 ---
 
-# Game Corner — Product Backlog
-## Estimation, MoSCoW & Contrats DoR / DoD
-Atelier T.351.113 • Scrum & Gouvernance Agile
+<!-- _class: lead -->
+
+# Créer et ordonner un Product Backlog
+
+### Atelier T.351.113 — Initiation Scrum
+
+**Application : Game Corner, portail Esport**
 
 ---
 
-## Contexte du Projet : Game Corner
-- **Domaine :** Portail Esport, tournois, équipes et résultats en direct
-- **Architecture :** PHP POO, stockage JSON, endpoints REST, appels AJAX / Fetch
-- **UI :** Mise en page sobre avec Tailwind CSS
-- **Objectif :** Prioriser un MVP livrable dès le Sprint 1
+## Objectifs
+
+- Comprendre le rôle du Product Backlog.
+- Transformer les besoins de Game Corner en éléments ordonnés.
+- Estimer l'effort de façon relative.
+- Affiner les éléments avant leur sélection dans un Sprint.
 
 ---
 
-## Story Points vs. Heures Fermes
-- **Story Points :** Effort relatif (complexité, volume, incertitude)
-- **Heures fermes :** Durée absolue sensible aux écarts individuels
-- **Échelle Fibonacci (1, 2, 3, 5, 8) :** L'incertitude croît avec la taille
-- **Avantage :** Stabilise la capacité de livraison sans sur-précision artificielle
+## Le Product Backlog
+
+Liste **ordonnée**, **visible** et **évolutive** de ce qui peut améliorer le produit.
+
+Il peut contenir des fonctionnalités, des corrections, des besoins techniques et des travaux de qualité.
+
+Le Product Owner en est responsable. Le backlog évolue avec les retours et les apprentissages.
 
 ---
 
-## Méthode MoSCoW & Cadrage MVP
-- **Must :** Socle indispensable du Sprint 1 (MVP)
-- **Should :** Forte valeur ajoutée, planifiable juste après
-- **Could :** Améliorations confort selon capacité restante
-- **Won't :** Écarté du périmètre actuel pour éviter la dispersion
+## Du besoin à l'élément
+
+> En tant que **[rôle]**, je veux **[besoin]**, afin de **[bénéfice]**.
+
+Les critères d'acceptation décrivent des résultats observables.
+
+**Exemple :**
+
+> En tant que visiteur, je veux consulter les tournois et matchs, afin de suivre les compétitions Esport.
 
 ---
 
-## Backlog Priorisé — Game Corner
+## Ordonner, c'est faire des choix
 
-| ID | User Story | Points | MoSCoW | Périmètre |
-| :--- | :--- | :---: | :---: | :--- |
-| US-01 | Consulter tournois et matchs | 2 | **Must** | MVP Sprint 1 |
-| US-02 | S'inscrire à un tournoi / créer une équipe | 5 | **Must** | MVP Sprint 1 |
-| US-03 | Publier / mettre à jour les résultats | 3 | **Must** | MVP Sprint 1 |
-| US-04 | Filtrer tournois et actualités | 3 | **Should** | Sprint 2 |
-| US-05 | Consulter profil d'équipe et historique | 5 | **Should** | Sprint 2 |
-| US-06 | Mode sombre & alertes de match | 2 | **Could** | Optionnel |
-| US-07 | Billetterie physique & paris intégrés | 8 | **Won't** | Hors scope |
+Considérer ensemble :
 
----
+- la valeur pour les joueurs, les fans et les organisateurs ;
+- l'urgence et le coût du retard ;
+- les dépendances et les risques ;
+- l'effort et les retours disponibles.
 
-## Definition of Ready (DoR)
-- **Énoncé clair :** Rôle, besoin et bénéfice métier explicites
-- **Testabilité :** Critères d'acceptation vérifiables définis
-- **Technique prête :** Contrats API REST, données JSON et vues identifiés
-- **Estimation saine :** Chiffrée en Story Points (1 à 8) et faisable dans le Sprint
+MoSCoW aide à discuter du périmètre : **Must**, **Should**, **Could**, **Won't pour cette version**. Ces catégories ne remplacent pas l'ordre précis du backlog.
 
 ---
 
-## Definition of Done (DoD)
-- **Fonctionnel :** Parcours complets validés côté backend PHP POO et frontend Fetch
-- **Données & API :** Lecture/écriture JSON et codes/réponses REST fiables
-- **Interface :** Rendu responsive et propre sous Tailwind CSS
-- **Qualité & dépôt :** Zéro erreur bloquante, code versionné et prêt pour la revue
+## Estimer l'effort relatif
+
+Les **Story Points** représentent un effort relatif en tenant compte du travail, de la complexité et de l'incertitude.
+
+Échelle indicative : **1 · 2 · 3 · 5 · 8 · 13**
+
+- Ce ne sont pas des heures.
+- Une grande estimation signale souvent un besoin à clarifier ou à découper.
+- L'équipe estime ensemble et apprend de sa capacité observée.
+
+---
+
+## Exemple de Product Backlog — Game Corner
+
+| Ordre | Besoin | Points | Priorité indicative |
+|---:|---|:---:|:---:|
+| 1 | Consulter les tournois et matchs | 2 | Must |
+| 2 | S'inscrire à un tournoi ou créer une équipe | 5 | Must |
+| 3 | Publier et mettre à jour les résultats | 3 | Must |
+| 4 | Filtrer par jeu ou statut | 3 | Should |
+| 5 | Consulter la fiche et l'historique d'une équipe | 5 | Should |
+| 6 | Choisir un thème clair ou sombre | 2 | Could |
+| 7 | Recevoir un rappel de match | 5 | Could |
+
+Exemple à discuter avec le Product Owner : l'ordre et les estimations peuvent évoluer.
+
+---
+
+## Contexte technique de l'atelier
+
+- Backend en PHP orienté objet.
+- Persistance des données au format JSON.
+- Endpoints API REST et interactions AJAX / Fetch.
+- Interface responsive avec Tailwind CSS.
+
+Les User Stories décrivent le besoin utilisateur ; ces choix techniques aident ensuite l'équipe à discuter de la réalisation.
+
+---
+
+## Affiner un élément
+
+1. Clarifier le rôle, le besoin et la valeur.
+2. Décrire des critères d'acceptation vérifiables.
+3. Repérer dépendances, risques et questions ouvertes.
+4. Estimer ensemble et découper si l'élément est trop grand.
+
+L'affinement est une activité continue, pas une réunion qui fige le backlog.
+
+---
+
+## Ready et Done
+
+### Definition of Ready
+
+Accord facultatif de l'équipe sur les éléments assez clairs pour être sélectionnés. Scrum ne prescrit pas de DoR officielle.
+
+### Definition of Done
+
+Niveau de qualité commun requis pour l'incrément. Elle couvre l'intégration et la vérification du travail terminé.
+
+---
+
+## Mise en pratique
+
+Choisissez un besoin Game Corner et demandez-vous :
+
+- Quelle valeur apporte-t-il au joueur, au fan ou à l'organisateur ?
+- Comment vérifier qu'il fonctionne ?
+- Quelles dépendances ou incertitudes restent à résoudre ?
+- Est-il assez petit pour un Sprint ?
+- Son ordre est-il cohérent avec la valeur et les risques ?
+
+---
+
+<!-- _class: lead -->
+
+## À retenir
+
+**Un backlog utile aide Game Corner à livrer d'abord les capacités qui apportent le plus de valeur, puis à apprendre des retours.**
+
+Responsabilité du Product Owner · Affinement de l'équipe · Ordre évolutif
