@@ -1,9 +1,10 @@
-# Fiche Technique d'Atelier — Vision Produit & User Stories
+# Fiche technique — Atelier : définir la Vision Produit
 
 - **Module :** M5 — Initiation Scrum (`C.351`)
 - **Thème :** Définir la vision produit et exprimer les besoins en User Stories
 - **Projet technique :** Game Corner (Portail Esports et gaming)
 - **Auteur :** Ahmed El Morabiti
+- **Référence de l'atelier :** [Définir la vision produit](https://solicode-web-mobile.github.io/autoformations-professionaliser/tutos/definir-vision-produit/)
 - **Livrables associés :**
   - Fiche technique : `tutoriels/scrum/initiation-scrum/vision-besoins/vision-besoins.md`
   - Diaporama Marp (16:9) : `tutoriels/scrum/initiation-scrum/vision-besoins/presentation-vision-besoins.md`
@@ -13,21 +14,36 @@
 ## 1. Notions Fondamentales
 
 ### 1.1 Vision Produit
-La **Vision Produit** fixe le cap stratégique de l'application avant d'entrer dans le détail des fonctionnalités. Plutôt que de lister des tâches techniques, elle répond à trois questions essentielles : pourquoi le produit existe, à qui il s'adresse et quel problème concret il résout. Elle agit comme un filtre de décision pour l'équipe : toute fonctionnalité qui ne sert pas cette vision est remise en question ou reportée.
+La **Vision Produit** décrit le changement que le produit veut créer à long terme, pour qui il existe et quel problème important il aide à résoudre. Elle donne une direction aux décisions sans figer une liste de fonctionnalités ni imposer une solution technique.
 
-### 1.2 Personas
+Une formulation de travail peut suivre ce canevas :
+
+> Pour **[utilisateurs]** qui **[besoin ou problème]**, **[produit]** est **[type de produit]** qui **[bénéfice principal]**. Contrairement à **[solution ou difficulté actuelle]**, il **[différence ou valeur distinctive]**.
+
+La vision est une hypothèse à confronter aux retours des utilisateurs et des parties prenantes. Elle aide l'équipe à examiner si une idée de fonctionnalité contribue à la direction recherchée.
+
+### 1.2 Product Goal
+Le **Product Goal** est l'objectif à long terme du produit : un résultat concret vers lequel le Product Backlog évolue. Il traduit la direction de la vision en un objectif compréhensible et vérifiable, sans devenir une simple liste de livrables.
+
+**Exemple Game Corner — Product Goal :**
+
+> Centraliser le suivi des tournois et des matchs Esport pour que les visiteurs trouvent les rencontres et résultats à jour, et que les organisateurs puissent publier ces résultats de façon fiable.
+
+La **vision** exprime le cap et la valeur souhaitée ; le **Product Goal** formule l'objectif produit actuel qui aide à choisir les prochaines étapes.
+
+### 1.3 Personas
 Un **Persona** est un profil utilisateur fictif mais réaliste, construit à partir d'observations et de besoins concrets du terrain. Il permet à l'équipe de garder un visage humain en tête pendant la conception et le développement. En explicitant les objectifs, les habitudes, les contraintes et les frustrations de chaque profil, les personas évitent de concevoir un outil calqué uniquement sur les préférences des développeurs.
 
-### 1.3 Structure canonique d'une User Story
+### 1.4 Structure canonique d'une User Story
 Une **User Story** formule un besoin fonctionnel du point de vue de l'utilisateur final en respectant le gabarit standard :
 > **En tant que** *[rôle ou persona]*, **je veux** *[action souhaitée]*, **afin de** *[bénéfice ou valeur apportée]*.
 
 Cette structure impose de clarifier la valeur métier avant l'implémentation technique et garde l'histoire suffisamment petite pour être estimée, développée et testée dans le cadre d'un sprint.
 
-### 1.4 Critères d'acceptation
+### 1.5 Critères d'acceptation
 Les **critères d'acceptation** précisent les conditions concrètes, mesurables et vérifiables qu'une User Story doit remplir pour être considérée comme terminée et validée. Ils réduisent l'ambiguïté entre le Product Owner, les développeurs et les testeurs, tout en servant de base directe aux scénarios de recette et de test.
 
-### 1.5 Principe du Minimum Viable Product (MVP)
+### 1.6 Principe du Minimum Viable Product (MVP)
 Le **Minimum Viable Product (MVP)** correspond à la version la plus réduite du produit capable d'apporter une valeur réelle aux premiers utilisateurs tout en permettant de valider les hypothèses clés du projet. Délimiter clairement un périmètre MVP protège contre la dérive des fonctionnalités (`scope creep`), accélère la mise en production et permet d'itérer sur les versions suivantes à partir de retours réels.
 
 ---
@@ -38,7 +54,12 @@ Le **Minimum Viable Product (MVP)** correspond à la version la plus réduite du
 **Game Corner** est une application web dédiée à l'Esports et au gaming, développée en **PHP orienté objet**, **JSON** pour la persistance des données, **API REST**, **AJAX / Fetch** pour les interactions dynamiques sans rechargement complet et **Tailwind CSS** pour l'interface utilisateur.
 
 ### 2.2 Formulation de la Vision Produit
-> **Pour** les joueurs compétitifs et les fans d'Esports **qui** peinent à suivre les matchs, classements et actualités éparpillés sur de multiples plateformes, **Game Corner** est un portail web centralisé **qui** regroupe les résultats, les fiches équipes et la gestion éditoriale des tournois. **Contrairement** aux portails généralistes lents et surchargés de publicités, **notre produit** propose une interface rapide, sobre et immédiatement exploitable.
+> Pour les joueurs compétitifs et les fans d'Esport qui peinent à suivre les matchs, classements et actualités dispersés sur plusieurs plateformes, **Game Corner** est un portail centralisé qui facilite le suivi des compétitions et des équipes. Contrairement aux sites généralistes surchargés, il vise une consultation rapide et claire des informations utiles.
+
+### 2.3 Product Goal proposé
+> Centraliser la consultation des tournois, matchs, équipes et résultats, tout en permettant aux organisateurs de maintenir les informations à jour.
+
+Ce Product Goal sert de repère pour ordonner le backlog. Les détails de réalisation restent ouverts à la discussion avec les utilisateurs et l'équipe.
 
 ---
 
@@ -103,7 +124,8 @@ Le **Minimum Viable Product (MVP)** correspond à la version la plus réduite du
 
 ## 6. Synthèse des Critères de Validation
 
-- **Vision Produit :** Formulée de manière concise, centrée sur la valeur utilisateur et différenciante pour **Game Corner**.
+- **Vision Produit :** Formulée autour des utilisateurs, de leur problème et de la valeur recherchée par **Game Corner**.
+- **Product Goal :** Résultat produit à long terme auquel contribuent les éléments ordonnés du backlog.
 - **Personas :** Deux profils contrastés (**Yassine** côté consultation rapide, **Salma** côté édition/administration) avec leurs objectifs, contraintes et frustrations.
 - **User Stories :** Quatre stories respectant strictement la syntaxe *En tant que… je veux… afin de…*.
 - **Critères d'acceptation :** Trois critères concrets et vérifiables par User Story.

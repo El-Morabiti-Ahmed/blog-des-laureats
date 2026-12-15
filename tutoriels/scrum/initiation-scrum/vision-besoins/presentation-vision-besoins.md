@@ -58,37 +58,37 @@ style: |
 ---
 
 <!-- _class: lead -->
-# Vision Produit & User Stories
+# Définir la Vision Produit
 ### Initiation Scrum — Module M5 (C.351)
 
 **Projet technique :** Game Corner (Portail Esports)
 
 ---
 
-## 1. Notions Fondamentales
+## 1. Vision Produit et Product Goal
 
 <div class="grid">
 <div class="card">
 
 ### Vision Produit
-* **Cap stratégique** : Pourquoi le produit existe
-* **Cible & Valeur** : Pour qui et quel problème résolu
-* **Boussole** : Guide les décisions de l'équipe
+* **Direction à long terme** : Quel changement rechercher
+* **Utilisateurs & problème** : Pour qui et pourquoi
+* **Boussole** : Oriente les décisions sans figer les fonctionnalités
 
 </div>
 <div class="card">
 
-### Personas
-* **Profils fictifs réalistes** : Basés sur des données réelles
-* **Empathie** : Comprendre objectifs et frustrations
-* **Ancrage** : Éviter le développement "pour soi"
+### Product Goal
+* **Objectif produit à long terme** : Résultat vers lequel le backlog évolue
+* **Concret** : Aide à choisir et ordonner les prochains travaux
+* **Aligné** : Contribue à la vision, sans être une liste de fonctionnalités
 
 </div>
 </div>
 
 ---
 
-## 1. Notions Fondamentales (Suite)
+## 2. Des besoins aux User Stories
 
 <div class="grid">
 <div class="card">
@@ -102,30 +102,38 @@ style: |
 <div class="card">
 
 ### Critères d'Acceptation & MVP
-* **Critères d'acceptation** : Conditions binaires (Validé / Refusé), testables et mesurables
-* **MVP (Minimum Viable Product)** : Noyau fonctionnel minimal livrable rapidement pour valider la valeur
+* **Critères d'acceptation** : Résultats observables et vérifiables
+* **MVP (Minimum Viable Product)** : Périmètre réduit qui apporte une valeur réelle et aide à valider des hypothèses
 
 </div>
 </div>
 
 ---
 
-## 2. Vision Produit : Game Corner
+## 3. Vision Produit : Game Corner
 
 <div class="card">
 
-* **Pour** les joueurs compétitifs et fans d'Esports
-* **Qui** peinent à suivre les tournois, classements et actualités dispersés sur plusieurs plateformes
-* **Game Corner** est un portail web centralisé
-* **Qui** regroupe résultats en direct, fiches équipes et actualités ciblées
-* **Contrairement** aux sites généralistes surchargés de publicités
-* **Notre produit** offre une interface rapide, épurée et sans friction
+* **Pour** les joueurs compétitifs et les fans d'Esport
+* **Qui** peinent à suivre les matchs, classements et actualités dispersés
+* **Game Corner** est un portail centralisé
+* **Qui** facilite le suivi des compétitions et des équipes
+* **Contrairement** aux sites généralistes surchargés
+* **Le produit vise** une consultation rapide et claire des informations utiles
+
+---
+
+## 4. Product Goal : Game Corner
+
+> Centraliser la consultation des tournois, matchs, équipes et résultats, tout en permettant aux organisateurs de maintenir les informations à jour.
+
+La vision donne le cap. Le Product Goal décrit l'objectif produit à long terme qui aide à ordonner le Product Backlog.
 
 </div>
 
 ---
 
-## 3. Personas Cibles
+## 5. Personas Cibles
 
 <div class="grid">
 <div class="card">
@@ -150,39 +158,43 @@ style: |
 
 ---
 
-## 4. User Stories & Critères d'Acceptation (1/2)
+## 6. User Stories & Critères d'Acceptation (1/2)
 
 ### US 1 — Consultation des matchs
 > **En tant que** visiteur (Yassine), **je veux** filtrer les matchs par jeu et statut (À venir / Terminé), **afin de** trouver rapidement les scores qui m'intéressent.
 
-* **CA 1 :** Affichage des scores exacts, logos des équipes et heure du match.
-* **CA 2 :** Le filtrage met à jour la liste en moins de 500 ms sans rechargement de page.
+* **CA 1 :** Chaque match présente le jeu, les deux équipes, le statut, la date/heure et le score lorsqu'il est disponible.
+* **CA 2 :** Les filtres actualisent la liste sans rechargement complet de la page.
+* **CA 3 :** Un message clair apparaît quand aucun match ne correspond, avec une option pour réinitialiser les filtres.
 
 ### US 2 — Détail d'une équipe
 > **En tant que** fan d'Esports (Yassine), **je veux** consulter la fiche d'une équipe (roster et historique), **afin de** suivre ses performances récentes.
 
-* **CA 1 :** Affichage de la liste des joueurs actifs et de leurs rôles.
-* **CA 2 :** Affichage des 5 derniers matchs joués avec résultat (Victoire/Défaite).
+* **CA 1 :** La fiche affiche le nom de l'équipe, son jeu principal, les joueurs actifs et leurs rôles.
+* **CA 2 :** L'historique affiche les derniers matchs, l'adversaire, le score et l'issue.
+* **CA 3 :** Un identifiant d'équipe inconnu produit un statut HTTP approprié et un message d'erreur lisible.
 
 ---
 
-## 4. User Stories & Critères d'Acceptation (2/2)
+## 6. User Stories & Critères d'Acceptation (2/2)
 
 ### US 3 — Gestion des résultats (Admin)
 > **En tant que** rédactrice (Salma), **je veux** ajouter ou modifier le score d'un match via un formulaire dédié, **afin de** maintenir le portail à jour.
 
-* **CA 1 :** Validation des champs obligatoires (équipes différentes, scores numériques positifs).
-* **CA 2 :** Sauvegarde immédiate et affichage d'une confirmation visuelle.
+* **CA 1 :** Le formulaire vérifie que les équipes sont différentes et que les scores sont des entiers positifs ou nuls.
+* **CA 2 :** Les données invalides sont refusées avec des messages explicites près des champs concernés.
+* **CA 3 :** Une saisie valide est enregistrée dans le stockage JSON via l'API et une confirmation s'affiche.
 
 ### US 4 — Recherche rapide
 > **En tant que** visiteur, **je veux** rechercher une équipe ou un tournoi par mot-clé, **afin d'** accéder directement à sa page sans parcourir tout le site.
 
-* **CA 1 :** Résultats pertinents affichés dès 3 caractères saisis.
-* **CA 2 :** Message explicite ("Aucun résultat") si aucune correspondance n'existe.
+* **CA 1 :** La recherche correspond aux noms ou libellés sans tenir compte des majuscules.
+* **CA 2 :** Les résultats se mettent à jour à partir de deux caractères saisis.
+* **CA 3 :** Un état vide explicite s'affiche si aucun résultat ne correspond.
 
 ---
 
-## 5. Périmètre du MVP vs Versions Futures
+## 7. Périmètre du MVP vs Versions Futures
 
 | Périmètre MVP (v1.0 — Prioritaire) | Versions Futures (v2.0+ — Reporté) |
 | :--- | :--- |
