@@ -2,6 +2,7 @@
 
 - **Projet :** Blog des Lauréats, plateforme de publication et de lecture de témoignages professionnels.
 - **Référence du tutoriel :** [Modéliser les personas du Blog](https://solicode-web-mobile.github.io/autoformations-professionaliser/tutos/modeliser-personas-blog/)
+- **Étape suivante :** [Modéliser les User Flows du Blog](../../user-flow/user-flow.md)
 - **Prérequis :** [Immersion et carte d'empathie — Blog des Lauréats](../immersion-carte-empathie-blog/immersion-carte-empathie-blog.md) et [Construire des personas à partir de l'empathie](../empathie-personas/empathie-personas.md).
 - **Livrables associés :** [Carte d'empathie](../../../../rapport/chapitres/11.carte-d-empathie.md), [définition du problème](../../../../rapport/chapitres/12.definition-du-probleme.md) et [Product Backlog](../../../scrum/initiation-scrum/product-backlog/product-backlog.md).
 
