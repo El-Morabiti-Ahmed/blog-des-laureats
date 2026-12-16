@@ -2,6 +2,7 @@
 
 - **Projet d'application :** Blog des Lauréats
 - **Référence du tutoriel :** [Empathie et personas](https://solicode-web-mobile.github.io/autoformations-professionaliser/tutos/empathie-personas/)
+- **Atelier appliqué :** [Modéliser les personas du Blog des Lauréats](../modeliser-personas-blog/modeliser-personas-blog.md)
 - **Prérequis :** [Immersion et empathie utilisateur](../immersion-empathie/immersion-empathie.md)
 - **Livrables associés :** [Carte d'empathie](../../../../rapport/chapitres/11.carte-d-empathie.md), [définition du problème](../../../../rapport/chapitres/12.definition-du-probleme.md) et [vision produit](../../../scrum/initiation-scrum/vision-besoins/vision-besoins.md).
 
