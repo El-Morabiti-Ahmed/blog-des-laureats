@@ -2,6 +2,7 @@
 
 - **Projet d'application :** Blog des Lauréats
 - **Référence du tutoriel :** [Démarche Design Thinking](https://solicode-web-mobile.github.io/autoformations-professionaliser/tutos/demarche-design-thinking/)
+- **Atelier associé :** [Immersion et empathie utilisateur](../immersion-empathie/immersion-empathie.md)
 - **Livrables liés :** [Carte d'empathie](../../../../rapport/chapitres/11.carte-d-empathie.md), [définition du problème](../../../../rapport/chapitres/12.definition-du-probleme.md), [idéation](../../../../rapport/chapitres/13.ideation.md) et [prototype](../../../../rapport/chapitres/16.prototype-fonctionnalites-classes.md).
 
 ## 1. Objectifs
