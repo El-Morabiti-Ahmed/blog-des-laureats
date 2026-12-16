@@ -3,6 +3,7 @@
 - **Projet d'application :** Blog des Lauréats
 - **Référence du tutoriel :** [Immersion et empathie](https://solicode-web-mobile.github.io/autoformations-professionaliser/tutos/immersion-empathie/)
 - **À lire avant :** [Découvrir la démarche Design Thinking](../demarche-design-thinking/decouvrir-design-thinking.md)
+- **Atelier appliqué :** [Immersion et carte d'empathie — Blog des Lauréats](../immersion-carte-empathie-blog/immersion-carte-empathie-blog.md)
 - **Étape suivante :** [Construire des personas à partir de l'empathie](../empathie-personas/empathie-personas.md)
 - **Livrable associé :** [Carte d'empathie du projet](../../../../rapport/chapitres/11.carte-d-empathie.md)
 
