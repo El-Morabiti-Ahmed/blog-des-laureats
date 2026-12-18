@@ -2,7 +2,7 @@
 
 - **Projet :** Blog des Lauréats
 - **Référence du tutoriel :** [Découvrir l'UI Kit avec Tailwind CSS et Preline UI](https://solicode-web-mobile.github.io/autoformations-professionaliser/tutos/prototypage-ui-kit/)
-- **Références projet :** [Cadrage du projet](../../../../docs/cadrage/note-cadrage.md), [User Flow de lecture](../user-flow/user-flow.md)
+- **Références projet :** [Cadrage du projet](../../../../docs/cadrage/note-cadrage.md), [User Flow de lecture](../../user-flow/user-flow.md)
 
 ## 1. Objectif
 
