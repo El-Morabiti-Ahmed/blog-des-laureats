@@ -8,6 +8,6 @@
 <body>
     <h1>first number was: {{ $x }}</h1>
     <h1>second number was: {{ $y }}</h1>
-    <h1>The sum of which is: {{ $x + $y }}</h1>
+    <h1>The sum of which is: {{ $somme }}</h1>
 </body>
 </html>
