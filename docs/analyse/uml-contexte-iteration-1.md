@@ -4,6 +4,8 @@
 - **Itération :** 1
 - **Système :** Blog des Lauréats
 
+Le Blog des Lauréats est représenté comme une boîte noire : seuls ses échanges avec les acteurs externes sont montrés, sans son fonctionnement interne.
+
 ## Acteurs externes
 
 - **Visiteur / Apprenant (Youssef)** : consulte les articles publiés.
