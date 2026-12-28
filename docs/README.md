@@ -11,3 +11,7 @@ Ce dossier rassemble la documentation libre du projet, ainsi que les recherches 
 - [Diagramme de contexte - Itération 1](./analyse/uml-contexte-iteration-1.md)
 - [Cas d'utilisation du Visiteur - Itération 1](./analyse/uml-cas-visiteur-iteration-1.md)
 - [Cas d'utilisation du Sprint 1 - Itération 1](./analyse/uml-cas-sprint-1-iteration-1.md)
+
+## Conception UML
+
+- [Diagramme de classes - Itération 1](./conception/uml-classes-iteration-1.md)
